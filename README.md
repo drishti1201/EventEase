@@ -18,43 +18,16 @@ A full-stack Event Ticket Booking System built using FastAPI, SQLite, React and 
 
 ## Project Structure
 
-```text
-EventEase/
-│
-├── backend/
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── auth.py
-│   │   ├── bookings.py
-│   │   ├── db.py
-│   │   ├── events.py
-│   │   ├── main.py
-│   │   └── security.py
-│   ├── tests/
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── src/
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   └── vite.config.js
-│
-└── README.md
-```
+- backend/ – FastAPI backend, database and tests.
+- frontend/ – React frontend and application source code.
+
+Extract both ZIP files before running the application.
 
 ## Run the Backend
-
-Open a terminal:
 
 ```bash
 cd backend
 python -m venv .venv
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
@@ -70,7 +43,7 @@ http://localhost:8000/docs
 
 ## Run the Frontend
 
-Open a second terminal:
+Open another terminal:
 
 ```bash
 cd frontend
