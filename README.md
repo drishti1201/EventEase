@@ -21,8 +21,6 @@ A full-stack Event Ticket Booking System built using FastAPI, SQLite, React and 
 - backend/ – FastAPI backend, database and tests.
 - frontend/ – React frontend and application source code.
 
-Extract both ZIP files before running the application.
-
 ## Run the Backend
 
 ```bash
