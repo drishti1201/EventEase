@@ -1,48 +1,93 @@
-# Event Ticket Booking System
-FastAPI + SQLite REST API with JWT auth, admin event management, search, booking and cancellation.
+# EventEase – Event Ticket Booking System
 
-A React and Tailwind single-page app sits on top of the API.
+A full-stack Event Ticket Booking System built using FastAPI, SQLite, React and Tailwind CSS.
 
-Author: Drishti Yadav
+## Features
+- User registration and login with JWT authentication.
+- Event browsing and search.
+- Event booking and cancellation.
+- Admin event management.
+- Seat availability management.
+- REST API with SQLite database.
 
-## Run the backend
-    cd backend
-    python -m venv .venv && source .venv/bin/activate
-    pip install -r requirements.txt
-    JWT_SECRET=$(openssl rand -hex 32) uvicorn app.main:create_app --factory --reload
+## Tech Stack
+- **Backend:** Python, FastAPI, SQLite
+- **Frontend:** React, Tailwind CSS
+- **Authentication:** JWT
+- **Testing:** Pytest
 
-API docs: http://localhost:8000/docs
+## Project Structure
 
-To make a registered user an admin:
+The project source code is available in two ZIP archives:
 
-    python -c "from app.db import make_admin; make_admin('events.db', 'you@example.com')"
+- `backend.zip` – Backend source code.
+- `frontend.zip` – Frontend source code.
 
-## Run the frontend
-Needs a current Node.js LTS. Keep the backend running, then in a second terminal:
+Extract both ZIP files before running the application.
 
-    cd frontend
-    npm install
-    npm run dev
+## Run the Backend
 
-Open http://localhost:5173. After being made an admin, log out and log in again.
+```bash
+cd backend
+python -m venv .venv
+pip install -r requirements.txt
+```
 
-## Screenshots
-![Login](docs/login.png)
-![Events (admin view)](docs/events.png)
-![My Bookings](docs/bookings.png)
+Start the backend:
+
+```bash
+uvicorn app.main:create_app --factory --reload
+```
+
+API documentation:
+
+http://localhost:8000/docs
+
+## Run the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the application:
+
+http://localhost:5173
 
 ## Tests
-    cd backend && python -m pytest --cov=app
-    cd frontend && npm test
 
-Results are in [test-report.txt](test-report.txt).
+Backend tests:
 
-## Design decisions
-- List and search return upcoming events only; search dates are UTC and inclusive.
-- Events with bookings cannot be deleted, so booking records are preserved.
-- Seat changes are conditional updates inside a transaction, to prevent overselling.
+```bash
+cd backend
+python -m pytest --cov=app
+```
+
+Frontend tests:
+
+```bash
+cd frontend
+npm test
+```
+
+## Design Decisions
+
+- Only upcoming events are displayed in event listings.
+- Events with existing bookings cannot be deleted.
+- Seat availability is updated using database transactions to prevent overselling.
+- Booking records are preserved.
 
 ## My AI Usage
+
 - **Tool:** Claude (Anthropic).
-- **How:** Claude chose the stack and wrote the backend and frontend code, tests, commit messages, screenshots and this README draft from the assessment PDF.
-- **My reflection:** _To be written by me: what I reviewed, changed and learned._
+- **How:** Used AI assistance during development for architecture, backend and frontend implementation, testing and documentation.
+- **My Reflection:** To be completed based on my own review, modifications and learning.
+
+## Author
+
+**Drishti Yadav**
+
+GitHub: https://github.com/drishti1201
